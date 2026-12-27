@@ -1,0 +1,343 @@
+/* app/page.module.css */
+.page {
+  min-height: 100vh;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 12px 20px 48px;
+  flex: 1;
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.left {
+  display: grid;
+  gap: 20px;
+  animation: fadeInUp 0.45s var(--ease-out) backwards;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+.headline {
+  font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--dark);
+}
+
+.subhead {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.flow {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.flowStep {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flowIcon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.flowCopy {
+  display: grid;
+  line-height: 1.25;
+}
+.flowCopy strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.flowCopy small {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.flowTime {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.flowConnector {
+  display: none;
+}
+
+/* Focused single sign-in panel */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeInUp 0.5s var(--ease-out) 0.05s backwards;
+}
+
+.panelHead h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.panelHead p {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 2.5em;
+}
+
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.roleTile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s var(--ease-snap);
+}
+.roleTile:hover {
+  border-color: var(--border-strong);
+  background: var(--bg);
+}
+.roleTile:active {
+  transform: scale(0.985);
+}
+
+.roleActive {
+  border-color: var(--ink);
+  background: var(--dark);
+  color: #fff;
+}
+.roleActive:hover {
+  background: var(--dark);
+  border-color: var(--dark);
+}
+
+.roleIcon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-xs);
+  background: var(--surface-subtle);
+  color: var(--role-accent);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.roleActive .roleIcon {
+  background: var(--dark-surface);
+  color: var(--yellow);
+}
+
+.roleText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+.roleText b {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.roleText small {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roleActive .roleText small {
+  color: var(--dark-muted);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+.field span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.error {
+  padding: 9px 12px;
+  border-radius: var(--r-xs);
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.submit {
+  height: 46px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(135deg in oklch, oklch(42% 0.13 289), oklch(30% 0.08 292));
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 0.15s ease, transform 0.12s var(--ease-snap);
+}
+.submit:hover {
+  filter: brightness(1.08);
+}
+.submit:active {
+  transform: scale(0.985);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.demoBtn {
+  height: 46px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s var(--ease-snap);
+}
+.demoBtn:hover {
+  background: var(--surface-subtle);
+}
+.demoBtn:active {
+  transform: scale(0.985);
+}
+
+@media (min-width: 900px) {
+  .shell {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    padding: 20px 20px 56px;
+  }
+
+  .flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .flowStep {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .flowConnector {
+    display: block;
+    position: absolute;
+    top: 19px;
+    left: 48px;
+    right: -6px;
+    height: 1px;
+    background: var(--border-strong);
+  }
+}

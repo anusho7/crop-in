@@ -1,0 +1,231 @@
+/* styles/globals.css */
+:root {
+  /* Primary site gradient (user palette) */
+  --palette-gradient: linear-gradient(
+    45deg in oklch,
+    oklch(93.31% 0.0262 28.13) 0.0%,
+    oklch(94.39% 0.0306 46.44) 5.0%,
+    oklch(95.92% 0.0311 72.45) 10.0%,
+    oklch(97.31% 0.0433 95.10) 15.0%,
+    oklch(98.09% 0.0533 105.76) 20.0%,
+    oklch(98.50% 0.0582 108.37) 25.0%,
+    oklch(98.71% 0.0619 107.61) 30.0%,
+    oklch(98.87% 0.0584 107.48) 35.0%,
+    oklch(98.94% 0.0505 106.89) 40.0%,
+    oklch(98.91% 0.0423 105.51) 45.0%,
+    oklch(98.82% 0.0391 104.23) 50.0%,
+    oklch(98.80% 0.0542 107.82) 55.0%,
+    oklch(98.75% 0.0473 112.72) 60.0%,
+    oklch(98.32% 0.0398 107.22) 65.0%,
+    oklch(97.18% 0.0247 78.76) 70.0%,
+    oklch(95.42% 0.0169 28.39) 75.0%,
+    oklch(93.41% 0.0077 337.09) 80.0%,
+    oklch(91.48% 0.0117 305.55) 85.0%,
+    oklch(89.33% 0.0331 293.30) 90.0%,
+    oklch(87.27% 0.0605 290.40) 95.0%,
+    oklch(85.83% 0.0744 288.79) 100.0%
+  );
+
+  /* Harmonized warm cream / blush / lavender neutrals */
+  --bg: oklch(97.6% 0.018 98);
+  --surface: oklch(99.5% 0.008 102);
+  --surface-subtle: oklch(95.5% 0.022 98);
+  --ink: oklch(20% 0.038 288);
+  --ink-2: oklch(34% 0.032 288);
+  --muted: oklch(49% 0.026 288);
+  --border: oklch(88% 0.022 290);
+  --border-strong: oklch(80% 0.032 289);
+
+  /* Deep twilight indigo chrome (anchored to palette 288° stop) */
+  --dark: oklch(19% 0.046 288);
+  --dark-surface: oklch(25% 0.046 288);
+  --dark-border: oklch(33% 0.042 289);
+  --dark-muted: oklch(78% 0.034 290);
+
+  /* Functional accents tuned to palette hues */
+  --green: oklch(46% 0.13 148);
+  --green-dark: oklch(38% 0.12 148);
+  --green-soft: oklch(94.5% 0.045 148);
+  --yellow: oklch(90% 0.11 104);
+  --yellow-soft: oklch(96.5% 0.052 104);
+  --amber: oklch(49% 0.125 38);
+  --amber-soft: oklch(93.8% 0.036 38);
+  --blue: oklch(45% 0.135 289);
+  --blue-soft: oklch(92.5% 0.042 290);
+  --red: oklch(49% 0.17 25);
+  --red-soft: oklch(94% 0.032 25);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Shape & Elevation */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --shadow-xs: 0 1px 2px oklch(20% 0.04 288 / 0.06);
+  --shadow-sm: 0 3px 10px oklch(20% 0.04 288 / 0.07);
+  --shadow-md: 0 10px 30px oklch(20% 0.045 288 / 0.13);
+  --shadow-lg: 0 20px 50px oklch(20% 0.045 288 / 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* GPU-composited fixed gradient layer (eliminates scroll/click repaint jank) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--palette-gradient);
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; background: none; border: 0; }
+button:disabled { cursor: not-allowed; }
+img { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared crisp surface & primary button (used across routes) */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xs);
+  padding: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  transition: background 0.15s ease, transform 0.12s var(--ease-snap);
+}
+.btn:hover { background: var(--green-dark); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; }
+
+.skeleton {
+  border-radius: var(--r-sm);
+  background: linear-gradient(90deg, #ecece8 25%, #f5f5f2 50%, #ecece8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  animation: pulseDot 1.8s ease-out infinite;
+}
+
+.checkmark path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: checkmarkDraw 0.45s var(--ease-out) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes scalePop {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+}
+@keyframes checkmarkDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
