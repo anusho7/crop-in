@@ -15,5 +15,10 @@
   },
   "overrides": {
     "postcss": "^8.5.35"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.6",
+    "@types/react": "19.3.4",
+    "typescript": "5.8.2"
   }
 }
